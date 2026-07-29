@@ -1,0 +1,6 @@
+файлы авторизации и идентификации
+/var/www/lizmap-web-client-3.2.0/lizmap/var/db/ 
+
+
+конфигурациооные файлы
+/home/ep10/Temp/ 

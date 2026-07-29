@@ -1,0 +1,2 @@
+скрипты должны лежать 
+в ..\AppData\Roaming\QGIS\QGIS3\profiles\default\python\expressions

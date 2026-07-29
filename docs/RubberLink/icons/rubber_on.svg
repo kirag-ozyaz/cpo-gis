@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="RubberLink on">
+  <rect width="48" height="48" rx="8" fill="#2a9d8f"/>
+  <path d="M8 36 L18 18 L30 28 L40 10" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="8" cy="36" r="4" fill="#e9c46a"/>
+  <circle cx="18" cy="18" r="4" fill="#e9c46a"/>
+  <circle cx="30" cy="28" r="4" fill="#e9c46a"/>
+  <circle cx="40" cy="10" r="4" fill="#e9c46a"/>
+  <path d="M22 40 C26 34, 34 34, 38 40" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,25 @@
+# QGIS / local
+*.qgs~
+*.pyc
+__pycache__/
+.DS_Store
+Thumbs.db
+
+# Legacy VCS
+.svn/
+
+# Internal endpoints / secrets
+link.txt
+*.env
+credentials.json
+
+# Runtime / temp
+**/Temp/
+**/Db/logs.db
+*.log
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo

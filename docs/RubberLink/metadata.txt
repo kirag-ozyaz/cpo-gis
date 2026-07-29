@@ -1,0 +1,15 @@
+[general]
+name=RubberLink
+qgisMinimumVersion=3.40
+description=Temporary: ⚡ sync power-line vertices with support points (rubber link)
+version=0.1.0
+author=GIS Project
+email=
+about=Temporary scaffold under docs/RubberLink. Bidirectional sync support point <-> line vertex for QGIS+PostGIS engineering networks.
+tracker=
+repository=
+category=Vector
+icon=icon.png
+experimental=True
+deprecated=False
+hasProcessingProvider=False
