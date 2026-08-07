@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Toolbar toggle for RubberLink (temporary v0.1)."""
+"""Toolbar toggle for RubberLink (v0.1)."""
 
 import os
 
@@ -26,7 +26,9 @@ class RubberLinkPlugin:
             self.iface.mainWindow(),
         )
         self.action.setCheckable(True)
-        self.action.setToolTip("⚡ Вкл/выкл временную синхронизацию точек и линий")
+        self.action.setToolTip(
+            "Вкл/выкл синхронизацию: Опоры↔ВЛ и Опоры УО↔ВЛ УО"
+        )
         self.action.toggled.connect(self.toggle)
         self.iface.addToolBarIcon(self.action)
         self.iface.addPluginToMenu("&RubberLink", self.action)

@@ -1,7 +1,19 @@
 # -*- coding: utf-8 -*-
 """Spatial search — stub for v0.2+ (indexes + tolerance match)."""
 
-from qgis.core import QgsProject, QgsSpatialIndex, QgsWkbTypes
+from qgis.core import QgsMapLayer, QgsSpatialIndex, QgsWkbTypes
+
+
+def _is_point_or_line(layer):
+    """True only for vector point/line layers (skip rasters, meshes, etc.)."""
+    if layer.type() != QgsMapLayer.VectorLayer:
+        return False
+    if not layer.isSpatial():
+        return False
+    return layer.geometryType() in (
+        QgsWkbTypes.PointGeometry,
+        QgsWkbTypes.LineGeometry,
+    )
 
 
 class SearchEngine:
@@ -10,15 +22,10 @@ class SearchEngine:
         self._indexes = {}  # layer_id -> QgsSpatialIndex
 
     def rebuild_indexes(self):
-        """Build spatial indexes for point/line layers (or configured layers only)."""
+        """Build spatial indexes only for configured network layers."""
         self._indexes.clear()
-        for layer in QgsProject.instance().mapLayers().values():
-            if not hasattr(layer, "isSpatial") or not layer.isSpatial():
-                continue
-            if layer.geometryType() not in (
-                QgsWkbTypes.PointGeometry,
-                QgsWkbTypes.LineGeometry,
-            ):
+        for layer in self.settings.managed_layers():
+            if not _is_point_or_line(layer):
                 continue
             try:
                 self._indexes[layer.id()] = QgsSpatialIndex(layer.getFeatures())

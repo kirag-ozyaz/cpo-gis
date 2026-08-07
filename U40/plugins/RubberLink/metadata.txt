@@ -1,0 +1,15 @@
+[general]
+name=RubberLink
+qgisMinimumVersion=3.40
+description=Sync support points with power-line vertices (Electric + Street Lighting УО)
+version=0.1.0
+author=GIS Project
+email=
+about=Project-local plugin under U40/plugins/RubberLink. Sync support points <-> line vertices for Electric and Street Lighting (УО) networks.
+tracker=
+repository=
+category=Vector
+icon=icon.png
+experimental=True
+deprecated=False
+hasProcessingProvider=False

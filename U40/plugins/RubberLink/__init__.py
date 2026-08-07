@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""QGIS plugin entry point (temporary scaffold in docs/RubberLink)."""
+"""QGIS plugin entry point (U40/plugins/RubberLink)."""
 
 
 def classFactory(iface):

@@ -1,0 +1,15 @@
+[general]
+name=OSMFresh
+qgisMinimumVersion=3.40
+description=Update OSMFresh PostGIS tables from Overpass (addresses + power objects)
+version=0.1.0
+author=GIS Project
+email=
+about=Project-local plugin under U40/plugins/OSMFresh. Rebuilds OSMFresh.MapObjectOSM, MapObjectOSM_UlyanovskOblast and PowerObjectsOSM from Overpass API.
+tracker=
+repository=
+category=Database
+icon=icons/osm.svg
+experimental=True
+deprecated=False
+hasProcessingProvider=False

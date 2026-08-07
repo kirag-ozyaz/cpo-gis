@@ -3,10 +3,10 @@
 
 from functools import partial
 
-from qgis.core import Qgis, QgsMessageLog, QgsProject, QgsWkbTypes
+from qgis.core import Qgis, QgsMessageLog, QgsWkbTypes
 
 from .geometry_engine import GeometryEngine
-from .search_engine import SearchEngine
+from .search_engine import SearchEngine, _is_point_or_line
 from .settings import Settings
 from .sync_lock import SyncLock
 
@@ -26,16 +26,28 @@ class SyncEngine:
             return
 
         self.enabled = True
+        networks = self.settings.resolve_layers()
         self.search.rebuild_indexes()
-        self._log("RubberLink enabled")
 
-        for layer in QgsProject.instance().mapLayers().values():
-            if not hasattr(layer, "isSpatial") or not layer.isSpatial():
-                continue
-            if layer.geometryType() not in (
-                QgsWkbTypes.PointGeometry,
-                QgsWkbTypes.LineGeometry,
-            ):
+        found = []
+        missing = []
+        for net in networks:
+            support_name = net["support"].name() if net["support"] else "—"
+            line_names = ", ".join(l.name() for l in net["lines"]) or "—"
+            if net["support"] is None or not net["lines"]:
+                missing.append(f"{net['label']}: опоры={support_name}, линии={line_names}")
+            else:
+                found.append(f"{net['label']}: {support_name} ↔ {line_names}")
+
+        if found:
+            self._log("RubberLink enabled — " + "; ".join(found))
+        else:
+            self._log("RubberLink enabled — нет найденных пар слоёв", Qgis.Warning)
+        for msg in missing:
+            self._log(f"Неполная пара: {msg}", Qgis.Warning)
+
+        for layer in self.settings.managed_layers():
+            if not _is_point_or_line(layer):
                 continue
 
             slot = partial(self.geometry_changed, layer)
@@ -70,15 +82,17 @@ class SyncEngine:
         # --- placeholders for later versions ---
         # with self.lock:
         #     if gtype == QgsWkbTypes.PointGeometry:
-        #         self._sync_support(layer, fid, geom)
+        #         partners = self.settings.partner_line_layers(layer)
+        #         self._sync_support(layer, fid, geom, partners)
         #     elif gtype == QgsWkbTypes.LineGeometry:
-        #         self._sync_line(layer, fid, geom)
+        #         support = self.settings.partner_support_layer(layer)
+        #         self._sync_line(layer, fid, geom, support)
 
-    def _sync_support(self, layer, fid, geom):
+    def _sync_support(self, layer, fid, geom, line_layers):
         """v0.3: move matching line vertices to the support point."""
         raise NotImplementedError
 
-    def _sync_line(self, layer, fid, geom):
+    def _sync_line(self, layer, fid, geom, support_layer):
         """v0.4: move matching support (and cascade other lines)."""
         raise NotImplementedError
 

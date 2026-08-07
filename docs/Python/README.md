@@ -8,7 +8,7 @@
 | [`expressions/`](expressions/) | функции выражений QGIS (`@qgsfunction`) | профиль QGIS → `python/expressions` |
 | [`tools/`](tools/) | утилита командной строки (GDAL/OGR) | любой каталог, запуск из терминала |
 
-Плагин **RubberLink** здесь не дублируется — см. [../RubberLink/](../RubberLink/).
+Плагины **RubberLink** и **OSMFresh** здесь не дублируются — см. [../../U40/plugins/RubberLink/](../../U40/plugins/RubberLink/) и [../../U40/plugins/OSMFresh/](../../U40/plugins/OSMFresh/).
 
 ---
 
@@ -119,6 +119,6 @@ python displacement.py -d 0.0002 -r input_points.shp output_points.shp
 | `U40/python/expressions/`, `U40/_python/` | те же expression-скрипты у рабочего проекта U40 |
 | `U16/Python/` | копии для стека 3.16 |
 | `U40/_python/Меняем модули/` | патчи файлов плагина **Lizmap** (`plugin.py`, `server_lwc.py`, …) — не expression; подмена внутри установленного плагина |
-| [`docs/RubberLink/`](../RubberLink/) | плагин синхронизации опор ↔ ВЛ |
+| [`U40/plugins/RubberLink/`](../../U40/plugins/RubberLink/) | плагин синхронизации опор ↔ ВЛ |
 
 Сюда патчи Lizmap **не копировались** (большие чужие модули); при необходимости берите из `U40/_python/Меняем модули/`.
